@@ -43,6 +43,17 @@ void main() {
     expect(find.text('modal'), findsNothing);
   });
 
+  testWidgets('repeated barrier taps complete only once', (tester) async {
+    await tester.pumpWidget(MaterialApp(builder: LayerX.init(), home: const Scaffold()));
+    final result = LayerX.custom<void>(const Text('modal'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10));
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await result;
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('stacked modals honor their own barrier settings', (tester) async {
     await tester.pumpWidget(MaterialApp(builder: LayerX.init(), home: const Scaffold()));
     final first = LayerX.custom<void>(Builder(builder: (context) => TextButton(
