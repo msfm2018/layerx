@@ -308,7 +308,7 @@ class LayerX {
     Widget? content,
     List<Widget> actions = const [],
     List<Widget> Function(BuildContext dialogContext)? actionsBuilder,
-    bool barrierDismissible = true,
+    bool barrierDismissible = false,
     bool scrollable = false,
     EdgeInsets? insetPadding,
     EdgeInsetsGeometry? titlePadding,
