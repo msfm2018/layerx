@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.4]
+
+### Fixed
+- Fixed modal barrier pointer handling so taps outside a non-dismissible dialog no longer pass through to widgets underneath.
+- Ensured outside taps dismiss dialogs only when `barrierDismissible` is enabled.
+
+### Tests
+- Added widget tests for default non-dismissible behavior and explicitly enabled outside-tap dismissal.
+
+
 ## [1.2.3]
 
 ### Added
