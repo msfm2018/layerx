@@ -71,6 +71,23 @@ class _MyHomePageState extends State<MyHomePage> {
             final r = await LayerX.confirm('Are you sure to continue?');
             LayerX.toast('Result: $r');
           }),
+          _btn('dialog', () async {
+            final result = await LayerX.dialog<bool>(
+              title: const Text('Delete item?'),
+              content: const Text('This action cannot be undone.'),
+              actionsBuilder: (dialogContext) => [
+                TextButton(
+                  onPressed: () => LayerX.dismiss<bool>(dialogContext, false),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => LayerX.dismiss<bool>(dialogContext, true),
+                  child: const Text('Delete'),
+                ),
+              ],
+            );
+            LayerX.toast('Dialog result: $result');
+          }),
           _btn('show', () async {
             await LayerX.show("This is a message");
           }),
