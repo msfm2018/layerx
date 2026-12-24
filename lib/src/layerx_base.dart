@@ -318,8 +318,6 @@ class LayerX {
     Color? backgroundColor,
     double? elevation,
     ShapeBorder? shape,
-    AlignmentGeometry? alignment,
-    BoxConstraints? constraints,
     Clip clipBehavior = Clip.none,
     String? semanticLabel,
   }) {
@@ -344,8 +342,6 @@ class LayerX {
             backgroundColor: backgroundColor,
             elevation: elevation,
             shape: shape,
-            alignment: alignment,
-            constraints: constraints,
             clipBehavior: clipBehavior,
             semanticLabel: semanticLabel,
           );
