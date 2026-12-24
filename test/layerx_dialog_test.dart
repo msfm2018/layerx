@@ -86,4 +86,63 @@ void main() {
 
     expect(find.byType(AlertDialog), findsNothing);
   });
+
+  testWidgets('LayerX.dialog blocks outside taps by default', (tester) async {
+    var underlyingTapCount = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: LayerX.init(),
+        home: Scaffold(
+          body: Center(
+            child: TextButton(
+              onPressed: () => LayerX.dialog<void>(
+                title: const Text('Non-dismissible dialog'),
+              ),
+              child: const Text('Open non-dismissible'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open non-dismissible'));
+    await tester.pumpAndSettle();
+    expect(find.text('Non-dismissible dialog'), findsOneWidget);
+
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Non-dismissible dialog'), findsOneWidget);
+    expect(underlyingTapCount, 0);
+  });
+
+  testWidgets('LayerX.dialog dismisses on outside tap when enabled',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: LayerX.init(),
+        home: Scaffold(
+          body: Center(
+            child: TextButton(
+              onPressed: () => LayerX.dialog<void>(
+                title: const Text('Dismissible dialog'),
+                barrierDismissible: true,
+              ),
+              child: const Text('Open dismissible'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open dismissible'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dismissible dialog'), findsOneWidget);
+
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dismissible dialog'), findsNothing);
+  });
 }
