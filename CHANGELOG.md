@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.1]
+
+### Added
+- Added `barrierDismissible` to `LayerX.custom` to control whether tapping the modal barrier closes the dialog. Defaults to `true` for backward compatibility. Explicit dismissal remains available.
+
+### Fixed
+- Prevented repeated dismiss calls from starting overlapping close animations.
+
+
 ## [1.2.0] - 2026-10-28
 
 ### Fixed
