@@ -29,7 +29,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  layerx: ^1.1.0
+  layerx: ^1.2.1
 ```
 
 ---
@@ -114,7 +114,18 @@ final result = await LayerX.custom<String>(
 
 ---
 
-### 🍞 Toast
+#Set `barrierDismissible: false` to prevent tapping outside a custom dialog from closing it. The default is `true`. Explicit `LayerX.dismiss` and back-button behavior are unchanged.
+
+```dart
+await LayerX.custom(
+  const Text('Please wait'),
+  barrierDismissible: false,
+);
+```
+
+---
+
+## 🍞 Toast
 
 ```dart
 LayerX.toast("Hello");
