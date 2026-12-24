@@ -122,7 +122,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 },
               ),
             );
-            print('custom result: $result');
+            debugPrint('custom result: $result');
             LayerX.toast('Custom result: $result');
           }),
 
@@ -234,6 +234,7 @@ class _MyHomePageState extends State<MyHomePage> {
               'Confirm with context?',
               context: context,
             );
+            if (!mounted) return;
             LayerX.toast('Result: $r', context: context);
           }),
           _btn('loading (context mode)', () async {
@@ -245,6 +246,7 @@ class _MyHomePageState extends State<MyHomePage> {
             await LayerX.wrapLoading(() async {
               await Future.delayed(const Duration(seconds: 1));
             }, context: context);
+            if (!mounted) return;
             LayerX.toast('Context wrapLoading done', context: context);
           }),
           _btn('bottomSheet (context mode)', () {
