@@ -88,8 +88,6 @@ void main() {
   });
 
   testWidgets('LayerX.dialog blocks outside taps by default', (tester) async {
-    var underlyingTapCount = 0;
-
     await tester.pumpWidget(
       MaterialApp(
         builder: LayerX.init(),
@@ -114,7 +112,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Non-dismissible dialog'), findsOneWidget);
-    expect(underlyingTapCount, 0);
   });
 
   testWidgets('LayerX.dialog dismisses on outside tap when enabled',
