@@ -51,14 +51,14 @@ class ModalWrapperState<T> extends State<ModalWrapper<T>>
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // 遮罩
+        // ModalBarrier blocks pointer events from reaching the page beneath
+        // the modal, even when outside-tap dismissal is disabled.
         AnimatedBuilder(
           animation: _controller,
-          builder: (_, __) => GestureDetector(
-            onTap: widget.barrierDismissible ? () => dismiss(null) : null,
-            child: Container(
-              color: Color.fromRGBO(0, 0, 0, 0.4 * _controller.value),
-            ),
+          builder: (_, __) => ModalBarrier(
+            color: Color.fromRGBO(0, 0, 0, 0.4 * _controller.value),
+            dismissible: widget.barrierDismissible,
+            onDismiss: widget.barrierDismissible ? () => dismiss(null) : null,
           ),
         ),
         // 内容
