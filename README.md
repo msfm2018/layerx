@@ -29,7 +29,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  layerx: ^1.2.3
+  layerx: ^1.2.4
 ```
 
 ---
@@ -139,7 +139,7 @@ final result = await LayerX.custom<String>(
 
 ---
 
-#Set `barrierDismissible: false` to prevent tapping outside a custom dialog from closing it. The default is `true`. Explicit `LayerX.dismiss` and back-button behavior are unchanged.
+# Set `barrierDismissible: false` to prevent tapping outside a custom dialog from closing it. The default is `true`. Explicit `LayerX.dismiss` and back-button behavior are unchanged.
 
 ```dart
 await LayerX.custom(
