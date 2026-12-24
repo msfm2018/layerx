@@ -290,6 +290,72 @@ class LayerX {
     );
   }
 
+  /// Shows a standard Material dialog managed by LayerX.
+  ///
+  /// When [builder] is provided, it takes precedence over [title], [content],
+  /// and [actions], allowing a fully custom dialog layout.
+  ///
+  /// [actionsBuilder] receives the dialog's own context. Pass that context to
+  /// [dismiss] when an action should close the dialog.
+  ///
+  /// The returned future completes with the value passed to [dismiss], or
+  /// null when the dialog is dismissed without a result.
+  static Future<T?> dialog<T>({
+    BuildContext? context,
+    WidgetBuilder? builder,
+    Widget? icon,
+    Widget? title,
+    Widget? content,
+    List<Widget> actions = const [],
+    List<Widget> Function(BuildContext dialogContext)? actionsBuilder,
+    bool barrierDismissible = true,
+    bool scrollable = false,
+    EdgeInsetsGeometry? insetPadding,
+    EdgeInsetsGeometry? titlePadding,
+    EdgeInsetsGeometry? contentPadding,
+    EdgeInsetsGeometry? actionsPadding,
+    MainAxisAlignment? actionsAlignment,
+    Color? backgroundColor,
+    double? elevation,
+    ShapeBorder? shape,
+    AlignmentGeometry? alignment,
+    BoxConstraints? constraints,
+    Clip clipBehavior = Clip.none,
+    String? semanticLabel,
+  }) {
+    return custom<T>(
+      Builder(
+        builder: (dialogContext) {
+          if (builder != null) {
+            return builder(dialogContext);
+          }
+
+          return AlertDialog(
+            icon: icon,
+            title: title,
+            content: content,
+            actions: actionsBuilder?.call(dialogContext) ?? actions,
+            scrollable: scrollable,
+            insetPadding: insetPadding,
+            titlePadding: titlePadding,
+            contentPadding: contentPadding,
+            actionsPadding: actionsPadding,
+            actionsAlignment: actionsAlignment,
+            backgroundColor: backgroundColor,
+            elevation: elevation,
+            shape: shape,
+            alignment: alignment,
+            constraints: constraints,
+            clipBehavior: clipBehavior,
+            semanticLabel: semanticLabel,
+          );
+        },
+      ),
+      context: context,
+      barrierDismissible: barrierDismissible,
+    );
+  }
+
   // -------------------- Input --------------------
   static Future<String?> input({
     BuildContext? context,
