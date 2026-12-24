@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 class ModalWrapper<T> extends StatefulWidget {
   final Widget child;
+  final bool barrierDismissible;
   final ValueChanged<T?> onClose;
 
   const ModalWrapper({
     super.key,
     required this.child,
     required this.onClose,
+    this.barrierDismissible = true,
   });
 
   static ModalWrapperState<T>? of<T>(BuildContext context) {
@@ -21,6 +23,7 @@ class ModalWrapper<T> extends StatefulWidget {
 class ModalWrapperState<T> extends State<ModalWrapper<T>>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  bool _dismissing = false;
 
   @override
   void initState() {
@@ -32,8 +35,10 @@ class ModalWrapperState<T> extends State<ModalWrapper<T>>
   }
 
   void dismiss(T? result) async {
+    if (_dismissing) return;
+    _dismissing = true;
     await _controller.reverse();
-    widget.onClose(result);
+    if (mounted) widget.onClose(result);
   }
 
   @override
@@ -50,7 +55,7 @@ class ModalWrapperState<T> extends State<ModalWrapper<T>>
         AnimatedBuilder(
           animation: _controller,
           builder: (_, __) => GestureDetector(
-            onTap: () => dismiss(null),
+            onTap: widget.barrierDismissible ? () => dismiss(null) : null,
             child: Container(
               color: Color.fromRGBO(0, 0, 0, 0.4 * _controller.value),
             ),
