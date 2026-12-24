@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.2]
+
+### Added
+- Added `barrierDismissible` to `LayerX.confirm`, `LayerX.show`, `LayerX.alert`, `LayerX.input`, `LayerX.bottomSheet`, and `LayerX.actionSheet` to control dismissal when tapping the modal barrier. Defaults to `true` for backward compatibility.
+
 ## [1.2.1]
 
 ### Added
