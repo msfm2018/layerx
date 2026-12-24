@@ -122,7 +122,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 },
               ),
             );
-            debugPrint('custom result: $result');
             LayerX.toast('Custom result: $result');
           }),
 
@@ -182,7 +181,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           /// ================= Toast (带/不带 context 对比) =================
           const _SectionTitle('Toast / Notification'),
-          
+
           // 1. 不带 context 形式
           _btn('toast (without context)', () {
             LayerX.toast('This is a toast without context');
