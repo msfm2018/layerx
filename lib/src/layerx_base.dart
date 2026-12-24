@@ -345,12 +345,18 @@ class LayerX {
   }
 
   // -------------------- Custom --------------------
-  static Future<T?> custom<T>(Widget child, {BuildContext? context}) {
+  /// Opens a custom modal. Set [barrierDismissible] to false to ignore barrier taps.
+  static Future<T?> custom<T>(
+    Widget child, {
+    BuildContext? context,
+    bool barrierDismissible = true,
+  }) {
     final completer = Completer<T?>();
     late OverlayEntry entry;
 
     entry = OverlayEntry(
       builder: (_) => ModalWrapper<T>(
+        barrierDismissible: barrierDismissible,
         onClose: (result) {
           _removeEntry(entry, context: context);
           completer.complete(result);
