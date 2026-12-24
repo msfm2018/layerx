@@ -45,7 +45,10 @@ void main() {
 
   testWidgets('stacked modals honor their own barrier settings', (tester) async {
     await tester.pumpWidget(MaterialApp(builder: LayerX.init(), home: const Scaffold()));
-    final first = LayerX.custom<void>(const Text('first'), barrierDismissible: false);
+    final first = LayerX.custom<void>(Builder(builder: (context) => TextButton(
+      onPressed: () => LayerX.dismiss<void>(context),
+      child: const Text('first'),
+    )), barrierDismissible: false);
     await tester.pumpAndSettle();
     final second = LayerX.custom<void>(const Text('second'));
     await tester.pumpAndSettle();
@@ -56,9 +59,8 @@ void main() {
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
     expect(find.text('first'), findsOneWidget);
-    LayerX.dismissAll();
-    await tester.pump();
-    // dismissAll is not the animated custom dismissal path.
-    // Do not await first here.
+    await tester.tap(find.text('first'));
+    await tester.pumpAndSettle();
+    await first;
   });
 }
