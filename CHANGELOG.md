@@ -5,7 +5,7 @@
 ### Added
 - Added `LayerX.dialog` for standard Material `AlertDialog` presentation managed by LayerX.
 - Added a dialog builder for fully customized layouts and an `actionsBuilder` that exposes the dialog context for result-aware dismissal.
-- Added dialog layout options for padding, shape, color, elevation, alignment, constraints, scrolling, and barrier dismissal.
+- Added dialog layout options for padding, shape, color, elevation, scrolling, and barrier dismissal.
 - Added widget tests and an example for standard and custom dialog usage.
 
 ## [1.2.2]
