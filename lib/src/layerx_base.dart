@@ -145,6 +145,7 @@ class LayerX {
     String title = 'Confirm',
     String yesText = 'OK',
     String noText = 'Cancel',
+    bool barrierDismissible = true,
   }) {
     final completer = Completer<bool>();
     late OverlayEntry entry;
@@ -153,6 +154,7 @@ class LayerX {
       builder: (_) => _localize(
         context,
         ModalWrapper(
+          barrierDismissible: barrierDismissible,
           onClose: (result) {
             _removeEntry(entry, context: context);
             completer.complete(result as bool? ?? false);
@@ -187,6 +189,7 @@ class LayerX {
     BuildContext? context,
     String title = 'Confirm',
     String okText = 'OK',
+    bool barrierDismissible = true,
   }) {
     final completer = Completer<void>();
     late OverlayEntry entry;
@@ -195,6 +198,7 @@ class LayerX {
       builder: (_) => _localize(
         context,
         ModalWrapper(
+          barrierDismissible: barrierDismissible,
           onClose: (_) {
             _removeEntry(entry, context: context);
             completer.complete();
@@ -225,8 +229,9 @@ class LayerX {
     BuildContext? context,
     String title = 'Confirm',
     String okText = 'OK',
+    bool barrierDismissible = true,
   }) =>
-      show(message, context: context, title: title, okText: okText);
+      show(message, context: context, title: title, okText: okText, barrierDismissible: barrierDismissible);
 
 // 简单 Dialog 容器
   static Widget _buildDialog({
@@ -290,6 +295,7 @@ class LayerX {
     BuildContext? context,
     String title = 'Input',
     String hint = 'Please enter something',
+    bool barrierDismissible = true,
   }) {
     final completer = Completer<String?>();
     final controller = TextEditingController();
@@ -299,6 +305,7 @@ class LayerX {
       builder: (_) => _localize(
         context,
         ModalWrapper(
+          barrierDismissible: barrierDismissible,
           onClose: (result) {
             controller.dispose();
             _removeEntry(entry, context: context);
@@ -374,7 +381,7 @@ class LayerX {
   }
 
   // -------------------- BottomSheet / ActionSheet --------------------
-  static Future<void> bottomSheet(Widget child, {BuildContext? context}) {
+  static Future<void> bottomSheet(Widget child, {BuildContext? context, bool barrierDismissible = true}) {
     final completer = Completer<void>();
     late OverlayEntry entry;
 
@@ -382,10 +389,10 @@ class LayerX {
       builder: (_) => Stack(
         children: [
           GestureDetector(
-            onTap: () {
+            onTap: barrierDismissible ? () {
               _removeEntry(entry, context: context);
               completer.complete();
-            },
+            } : null,
             child: Container(color: const Color(0x42000000)),
           ),
           Align(
@@ -409,6 +416,7 @@ class LayerX {
   static Future<int?> actionSheet({
     required List<String> options,
     BuildContext? context,
+    bool barrierDismissible = true,
   }) {
     final completer = Completer<int?>();
     late OverlayEntry entry;
@@ -417,10 +425,10 @@ class LayerX {
       builder: (_) => Stack(
         children: [
           GestureDetector(
-            onTap: () {
+            onTap: barrierDismissible ? () {
               _removeEntry(entry, context: context);
               completer.complete(null);
-            },
+            } : null,
             child: Container(color: const Color(0x42000000)),
           ),
           Align(
