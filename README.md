@@ -29,7 +29,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  layerx: ^1.2.1
+  layerx: ^1.2.3
 ```
 
 ---
@@ -69,6 +69,31 @@ await LayerX.show("Operation completed");
 ```
 
 ---
+
+### 🪟 Standard Dialog
+
+Use `LayerX.dialog()` for a standard Material dialog. LayerX manages the
+overlay, barrier, animation, back button, and result lifecycle.
+
+```dart
+final result = await LayerX.dialog<bool>(
+  title: const Text('Delete item?'),
+  content: const Text('This action cannot be undone.'),
+  actionsBuilder: (dialogContext) => [
+    TextButton(
+      onPressed: () => LayerX.dismiss<bool>(dialogContext, false),
+      child: const Text('Cancel'),
+    ),
+    FilledButton(
+      onPressed: () => LayerX.dismiss<bool>(dialogContext, true),
+      child: const Text('Delete'),
+    ),
+  ],
+);
+```
+
+For a fully custom layout, pass `builder:` instead. The builder receives the
+dialog's own context, which can be passed to `LayerX.dismiss()`.
 
 ### ❓ Confirm
 
